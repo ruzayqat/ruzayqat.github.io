@@ -24,7 +24,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=12" />
+  <link rel="stylesheet" href="assets/css/site.css?v=13" />
 </head>
 
 <body>
@@ -131,7 +131,7 @@
 
     <div class="container">
       <div class="stats">
-        <div class="stat"><b><span data-count="journal">16</span><span class="sep">+</span><span data-count="preprint">4</span></b><span>articles in top numerical &amp; applied mathematics journals + preprints</span></div>
+        <div class="stat"><b><span data-count="journal">16</span><span class="sep">+</span><span data-count="preprint">5</span></b><span>articles in top numerical &amp; applied mathematics journals + preprints</span></div>
         <div class="stat"><b data-count="talks">43</b><span>invited &amp; conference talks</span></div>
         <div class="stat"><b data-count="collab">16</b><span>international collaborators</span></div>
         <div class="stat"><b data-count="repos">8</b><span>open-source research codes</span></div>
@@ -173,6 +173,14 @@
           <li><time>Dec 2026</time>
             <div><span class="tag gold">Upcoming</span>Co-organizing (with Vanja Dukic) a minisymposium on Inference in Stochastic Differential Equations at CFE-CMStatistics 2026, HTW Berlin (Dec 12&ndash;14, 2026).
               <a href="https://www.cmstatistics.org/CFECMStatistics2026/" target="_blank" rel="noopener">Conference</a></div>
+          </li>
+          <li class="highlight"><time>Dec 2026</time>
+            <div><span class="tag gold">New preprint</span><b>Simulation and inference of Whittle&ndash;Matérn fields with
+              spatially varying smoothness</b>, with Wenyu Lei, David Bolin, George Turkiyyah and Omar Knio: theory, fast
+              low-rank computation and a continental-scale fit to ERA5 temperature data.
+              <a href="#matern-era5">Highlights</a> &middot;
+              <a href="https://arxiv.org/abs/2612.05980" target="_blank" rel="noopener">arXiv:2612.05980</a> &middot;
+              <a href="https://github.com/ruzayqat/Whittle_Matern_sampling" target="_blank" rel="noopener">Code</a></div>
           </li>
           <li class="highlight"><time>Nov 2026</time>
             <div><span class="tag gold">New preprint</span><b>WAIVES</b>, with David Bortz and Vanja Duki&cacute;:
@@ -403,6 +411,94 @@
         </div>
       </article>
 
+      <article class="spotlight" id="matern-era5">
+        <div class="spot-head">
+          <span class="kicker">New preprint &middot; Spatial statistics</span>
+          <h3>Gaussian fields whose smoothness changes across space, fitted to continental-scale temperature data</h3>
+          <p class="lede">Gaussian random fields are the workhorse of spatial statistics, and Whittle&ndash;Matérn fields
+            are the standard choice, but they assume the same smoothness everywhere. Real fields are often rough in
+            some places and smooth in others. In this work the smoothness itself varies in space: the field solves a
+            fractional stochastic PDE driven by white noise, with a variable-order integral operator. We prove that the
+            finite element covariance converges at an explicit rate on graded meshes, make the dense discretized operator
+            affordable with tile low-rank and hierarchical low-rank matrices, and develop a scalable likelihood so that
+            the field can serve as a latent process in Bayesian models for heterogeneous spatial data.</p>
+          <div class="spot-links">
+            <a class="btn-sm primary" href="https://arxiv.org/abs/2612.05980" target="_blank" rel="noopener">arXiv:2612.05980</a>
+            <a class="btn-sm" href="https://arxiv.org/pdf/2612.05980" target="_blank" rel="noopener">PDF</a>
+            <a class="btn-sm" href="https://github.com/ruzayqat/Whittle_Matern_sampling" target="_blank" rel="noopener">Code (GitHub)</a>
+            <span class="spot-authors">with Wenyu Lei, David Bolin, George Turkiyyah and Omar Knio</span>
+          </div>
+        </div>
+
+        <div class="spot-steps row">
+          <div class="step"><span class="step-n">1</span>
+            <div>
+              <h4>The data: ERA5 skin temperature</h4>
+              <p>A domain of about 6,200 &times; 3,900 km covering the eastern and central United States, southern
+                Canada, the Gulf of Mexico and the western North Atlantic. The observations are the July monthly means of
+                1979&ndash;2024 at 25,900 grid points; the mean field and the warming trend are removed by a restricted
+                likelihood.</p>
+            </div>
+          </div>
+          <div class="step"><span class="step-n">2</span>
+            <div>
+              <h4>Eight regions, 32 parameters</h4>
+              <p>Clustering climate features of the monthly means, separately over land and water, gives eight regions.
+                Each has its own smoothness, inverse range, scale and noise level, all estimated by maximum likelihood on a
+                mesh with 53,753 degrees of freedom.</p>
+            </div>
+          </div>
+          <div class="step ok"><span class="step-n">3</span>
+            <div>
+              <h4>What the fit shows</h4>
+              <p>The smoothness differs between regions: subtropical land and the Great Lakes are the roughest
+                (&nu;&#770; &asymp; 0.1), cold and mid-latitude land and the shelf water are smoother (&nu;&#770; &asymp;
+                0.6), and the open ocean is smoothest. The noise level differs by more than two orders of magnitude, which
+                a single nugget cannot describe.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="spot-stats">
+          <div><b>25,900</b><span>ERA5 observation points, July 1979&ndash;2024</span></div>
+          <div><b>8</b><span>regions, each with its own smoothness, range, scale and noise (32 parameters)</span></div>
+          <div><b>53,753</b><span>finite element degrees of freedom</span></div>
+          <div><b>&asymp;40 s</b><span>per likelihood evaluation on one 64-core node, with tile low-rank algebra</span></div>
+        </div>
+
+        <div class="spot-figs">
+          <figure class="feature-media wide">
+            <img src="images/web/matern-era5-skt-regions8.jpg" width="2000" height="1168" loading="lazy"
+              alt="ERA5 skin temperature over eastern North America and the western North Atlantic: a July 2023 snapshot, the July 2023 monthly mean, and a map of the eight regions" />
+            <figcaption>ERA5 skin temperature over the domain: (a) a snapshot on 15 July 2023, 18 UTC, (b) the July 2023
+              monthly mean, and (c) the eight regions, each with its own smoothness, range, scale and noise. The dashed
+              rectangle contains the observations used in the fit.</figcaption>
+          </figure>
+          <figure class="feature-media wide">
+            <img src="images/web/matern-era5-samples-c8-maps.jpg" width="2000" height="577" loading="lazy"
+              alt="Detrended July temperature anomalies for five years above the most similar samples from the fitted eight-region model" />
+            <figcaption>Does the fitted model look like the data? Detrended July anomalies of five years (top) and, below
+              each, the most similar sample from the fitted eight-region model (bottom), on the same colour scale. The
+              samples have the large, coherent anomalies over land and the weak, smooth anomalies over the ocean seen in
+              the data; titles give the spatial standard deviation and the correlation with the anomaly
+              above.</figcaption>
+          </figure>
+          <figure class="feature-media wide">
+            <img src="images/web/matern-era5-samples-c8-sd.jpg" width="2000" height="642" loading="lazy"
+              alt="Pointwise standard deviation of the July temperature anomalies and of samples from the fitted model" />
+            <figcaption>Pointwise standard deviation of the July anomalies (left) and of samples from the fitted model
+              (right), from the supplementary material. The model reproduces the contrast between variable land and quiet
+              ocean; within the regions its samples are somewhat less variable than the data (ratios 0.62&ndash;0.99).</figcaption>
+          </figure>
+        </div>
+
+        <div class="chips">
+          <span class="chip">Whittle&ndash;Matérn fields</span><span class="chip">Variable smoothness</span>
+          <span class="chip">Fractional SPDEs</span><span class="chip">Finite elements</span>
+          <span class="chip">Hierarchical low-rank matrices</span><span class="chip">Maximum likelihood</span>
+        </div>
+      </article>
+
       <div class="feature">
         <figure class="feature-media" style="margin:0">
           <img src="images/web/fig-feature.jpg?v=2" alt="North Atlantic velocity and temperature reconstructed by localized sequential MCMC versus HYCOM reanalysis" loading="lazy" />
@@ -518,6 +614,13 @@
       <div class="pub-group">
         <h3>Preprints</h3>
         <ul class="pubs" data-group="preprint">
+          <li><span class="yr">2026</span>
+            <div><span class="title">Simulation and Inference of Gaussian Whittle&ndash;Matérn Fields with Spatially
+                Varying Smoothness</span>
+              <span class="authors"><b>Ruzayqat, H.</b>, Lei, W., Bolin, D., Turkiyyah, G. &amp; Knio, O.</span>
+              <span class="venue"><a href="https://arxiv.org/abs/2612.05980" target="_blank" rel="noopener">arXiv:2612.05980</a></span>
+            </div><a class="pdf" href="https://arxiv.org/pdf/2612.05980" target="_blank" rel="noopener">PDF</a>
+          </li>
           <li><span class="yr">2026</span>
             <div><span class="title">WAIVES: Weak-form Asymptotically-unbiased Instrumental-Variable Estimation for
                 SDEs</span>

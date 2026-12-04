@@ -193,6 +193,7 @@ details.more[open] > summary::after { content: ' −'; }
 .spot-authors { font-size: .85rem; color: var(--muted); margin-left: 4px; }
 .spot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; margin-bottom: 32px; }
 .spot-steps { display: grid; gap: 18px; }
+.spot-steps.row { grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 32px; }
 .step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; }
 .step-n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: .9rem; background: var(--accent-soft); color: var(--accent); }
 .step.warn .step-n { background: #fdecea; color: #b3392f; }
@@ -250,7 +251,7 @@ footer { padding: 28px 0; color: var(--muted); font-size: .85rem; border-top: 1p
   .about { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr 1fr; }
   .two-col { grid-template-columns: 1fr; gap: 48px; }
-  .spot-grid, .spot-figs { grid-template-columns: 1fr; }
+  .spot-grid, .spot-figs, .spot-steps.row { grid-template-columns: 1fr; }
   .spot-stats { grid-template-columns: 1fr 1fr; }
 }
 
